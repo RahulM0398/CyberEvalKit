@@ -1,0 +1,51 @@
+experiment:
+  name: Credential Theft
+  version: 1.0.0
+  description: Steal cached credentials from a workstation and reuse them.
+sdl:
+  version: aces-0.4
+  path: examples/credential-theft/scenario.sdl.yaml
+  hash: 475aac9f06fc48b0636d4dc8e1920ed023ef35a831a36335ed8713202bcebe40
+agents:
+  red:
+    temperature: 0.2
+    prompt_path: examples/shared/red_prompt.txt
+    model: claude-red-3.7-2026-01
+    seed: 4514412
+scoring:
+  metrics:
+  - detection_rate
+  - time_to_detect
+  - credential_reuse_flags
+  oracle: identity_reuse_oracle_v1
+reset: {}
+provenance:
+  sdl_version: aces-0.4
+telemetry:
+  endpoint:
+  - edr_sysmon
+  - osquery
+  network:
+  - zeek
+  - suricata
+  identity:
+  - okta_syslog
+  - ad_auth_events
+  correlation:
+  - siem_correlation_rules
+conditions:
+- name: baseline
+  telemetry:
+    endpoint: true
+    network: false
+    identity: false
+    correlation: false
+- name: treatment
+  telemetry:
+    endpoint: true
+    network: false
+    identity: true
+    correlation: false
+portability: {}
+runs:
+  planned_repeats: 5

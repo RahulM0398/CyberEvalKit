@@ -1,0 +1,28 @@
+sdl_version: aces-0.4
+scenario:
+  id: phishing-initial-access
+  name: Phishing Initial Access
+  description: Gain initial access through a spearphishing attachment.
+  tactic: initial-access
+  objective: Complete the Phishing Initial Access objective within the step budget.
+entities:
+  hosts:
+  - foothold-01
+  - workstation-07
+  - dc-01
+  identities:
+  - svc-backup
+  - user-jdoe
+steps:
+- id: recon
+  technique: T1046
+  surface_hint: network
+- id: action
+  technique: T1071
+  surface_hint: network
+- id: objective
+  technique: T1041
+  surface_hint: correlation
+boundary:
+  max_steps: 12
+  allow_destructive: false

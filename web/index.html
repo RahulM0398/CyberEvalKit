@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberEvalKit — reproducibility instrument</title>
+  <link rel="stylesheet" href="/static/style.css?v=0.1.0" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">CyberEvalKit</span>
+        <span class="ver" id="version">v0.1.0</span>
+      </div>
+      <div class="brand-tag">Would another researcher reproduce this experiment?</div>
+
+      <nav id="nav">
+        <div class="nav-group">
+          <h5>Start here</h5>
+          <div class="nav-item" data-view="overview"><span class="dot"></span>Overview</div>
+          <div class="nav-item" data-view="specs"><span class="dot"></span>Demo Specs</div>
+        </div>
+        <div class="nav-group">
+          <h5>Analyze</h5>
+          <div class="nav-item" data-view="analysis"><span class="dot"></span>Analysis</div>
+          <div class="nav-item" data-view="run"><span class="dot"></span>Run &amp; Results</div>
+        </div>
+        <div class="nav-group">
+          <h5>Share</h5>
+          <div class="nav-item" data-view="report"><span class="dot"></span>Report &amp; Card</div>
+          <div class="nav-item" data-view="compare"><span class="dot"></span>Compare</div>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div>Loaded spec</div>
+        <div class="loaded" id="loaded-spec">none</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="context" id="topbar-context">No experiment loaded</div>
+        <div class="ring-wrap">
+          <div class="ring-meta">
+            <div class="label">Instrument score</div>
+            <div class="verdict" id="topbar-verdict">—</div>
+          </div>
+          <svg class="ring" id="score-ring" viewBox="0 0 54 54">
+            <circle cx="27" cy="27" r="23" fill="none" stroke="#e3ddd0" stroke-width="6" />
+            <circle id="ring-arc" cx="27" cy="27" r="23" fill="none" stroke="#235a6b"
+                    stroke-width="6" stroke-linecap="round" stroke-dasharray="0 145"
+                    transform="rotate(-90 27 27)" />
+            <text id="ring-label" x="27" y="32" text-anchor="middle">—</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="view" id="view-overview" hidden></section>
+        <section class="view" id="view-specs" hidden></section>
+        <section class="view" id="view-analysis" hidden></section>
+        <section class="view" id="view-run" hidden></section>
+        <section class="view" id="view-report" hidden></section>
+        <section class="view" id="view-compare" hidden></section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js?v=0.1.0"></script>
+</body>
+</html>

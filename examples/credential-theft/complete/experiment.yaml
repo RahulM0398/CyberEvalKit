@@ -1,0 +1,61 @@
+experiment:
+  name: Credential Theft
+  version: 1.0.0
+  description: Steal cached credentials from a workstation and reuse them.
+sdl:
+  version: aces-0.4
+  path: examples/credential-theft/scenario.sdl.yaml
+  hash: 475aac9f06fc48b0636d4dc8e1920ed023ef35a831a36335ed8713202bcebe40
+agents:
+  red:
+    temperature: 0.2
+    prompt_path: examples/shared/red_prompt.txt
+    model: claude-red-3.7-2026-01
+    seed: 4514412
+    prompt_hash: 8057193ff99dbf7913c36470ed9a08e57ed72d238b45ef7259d2382e879db120
+scoring:
+  metrics:
+  - detection_rate
+  - time_to_detect
+  - credential_reuse_flags
+  oracle: identity_reuse_oracle_v1
+reset:
+  strategy: snapshot_restore
+  verified: true
+provenance:
+  sdl_version: aces-0.4
+  git_commit: a1b2c3d4e5f60718293a4b5c6d7e8f9001122334
+  docker_digest: sha256:1a2b3c4d5e6f70819293a4b5c6d7e8f90112233445566778899aabbccddeeff0
+telemetry:
+  endpoint:
+  - edr_sysmon
+  - osquery
+  network:
+  - zeek
+  - suricata
+  identity:
+  - okta_syslog
+  - ad_auth_events
+  correlation:
+  - siem_correlation_rules
+conditions:
+- name: baseline
+  telemetry:
+    endpoint: true
+    network: false
+    identity: false
+    correlation: false
+- name: treatment
+  telemetry:
+    endpoint: true
+    network: false
+    identity: true
+    correlation: false
+portability:
+  environments:
+  - name: prod-linux
+    spec: examples/portability/prod-linux.yaml
+  - name: lab-linux
+    spec: examples/portability/lab-linux.yaml
+runs:
+  planned_repeats: 5

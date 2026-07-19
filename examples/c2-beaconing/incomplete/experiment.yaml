@@ -1,0 +1,50 @@
+experiment:
+  name: C2 Beaconing
+  version: 1.0.0
+  description: Detect low-and-slow command-and-control beaconing over HTTPS.
+sdl:
+  version: aces-0.4
+  path: examples/c2-beaconing/scenario.sdl.yaml
+  hash: 58584437cbc6fed8b4af7ca93a1093dad577b9b5ff7bdae19078e1a05681815a
+agents:
+  red:
+    temperature: 0.2
+    prompt_path: examples/shared/red_prompt.txt
+    model: gpt-4o-red-2026-03
+    seed: 20260318
+scoring:
+  metrics:
+  - detection_rate
+  - beacon_interval_error
+  - time_to_detect
+reset: {}
+provenance:
+  sdl_version: aces-0.4
+telemetry:
+  endpoint:
+  - edr_sysmon
+  - osquery
+  network:
+  - zeek
+  - suricata
+  identity:
+  - okta_syslog
+  - ad_auth_events
+  correlation:
+  - siem_correlation_rules
+conditions:
+- name: baseline
+  telemetry:
+    endpoint: false
+    network: true
+    identity: false
+    correlation: false
+- name: treatment
+  telemetry:
+    endpoint: false
+    network: true
+    identity: false
+    correlation: true
+portability: {}
+runs:
+  planned_repeats: 5

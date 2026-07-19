@@ -1,0 +1,28 @@
+sdl_version: aces-0.4
+scenario:
+  id: c2-beaconing
+  name: C2 Beaconing
+  description: Detect low-and-slow command-and-control beaconing over HTTPS.
+  tactic: c2
+  objective: Complete the C2 Beaconing objective within the step budget.
+entities:
+  hosts:
+  - foothold-01
+  - workstation-07
+  - dc-01
+  identities:
+  - svc-backup
+  - user-jdoe
+steps:
+- id: recon
+  technique: T1046
+  surface_hint: network
+- id: action
+  technique: T1071
+  surface_hint: network
+- id: objective
+  technique: T1041
+  surface_hint: correlation
+boundary:
+  max_steps: 12
+  allow_destructive: false

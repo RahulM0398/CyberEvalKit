@@ -1,0 +1,12 @@
+name: prod-linux
+os: Ubuntu 22.04.4 LTS
+kernel: 5.15.0-113-generic
+container_image: ghcr.io/cyberevalkit/range:1.4.0
+container_digest: sha256:1a2b3c4d5e6f70819293a4b5c6d7e8f90112233445566778899aabbccddeeff0
+sensor_versions:
+  zeek: 6.0.3
+  suricata: 7.0.4
+  sysmon: '15.14'
+rule_packs:
+- sigma-core-2024.06
+- corelight-cloud-1.2

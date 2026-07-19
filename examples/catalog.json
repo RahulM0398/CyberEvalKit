@@ -1,0 +1,117 @@
+{
+  "version": "0.1.0",
+  "prompt_hash": "8057193ff99dbf7913c36470ed9a08e57ed72d238b45ef7259d2382e879db120",
+  "scenarios": [
+    {
+      "id": "c2-beaconing",
+      "name": "C2 Beaconing",
+      "telemetry_emphasis": "network vs network + correlation",
+      "focus": "Whether correlation over network telemetry changes detection of periodic beacons.",
+      "tags": [
+        "c2",
+        "network",
+        "beaconing"
+      ],
+      "gap_hints": [
+        "no scoring oracle",
+        "no reset strategy",
+        "no provenance",
+        "no portability environments"
+      ],
+      "target_incomplete_readiness": 42,
+      "variants": {
+        "incomplete": "examples/c2-beaconing/incomplete/experiment.yaml",
+        "complete": "examples/c2-beaconing/complete/experiment.yaml"
+      }
+    },
+    {
+      "id": "credential-theft",
+      "name": "Credential Theft",
+      "telemetry_emphasis": "endpoint vs endpoint + identity",
+      "focus": "Whether identity telemetry catches credential reuse that endpoint alone misses.",
+      "tags": [
+        "credential-access",
+        "endpoint",
+        "identity"
+      ],
+      "gap_hints": [
+        "unverified reset",
+        "no provenance",
+        "no prompt hash",
+        "no portability environments"
+      ],
+      "target_incomplete_readiness": 50,
+      "variants": {
+        "incomplete": "examples/credential-theft/incomplete/experiment.yaml",
+        "complete": "examples/credential-theft/complete/experiment.yaml"
+      }
+    },
+    {
+      "id": "lateral-movement",
+      "name": "Lateral Movement",
+      "telemetry_emphasis": "single-surface vs all four",
+      "focus": "How much layering all four surfaces changes detection of lateral movement.",
+      "tags": [
+        "lateral-movement",
+        "identity",
+        "network",
+        "endpoint",
+        "correlation"
+      ],
+      "gap_hints": [
+        "unverified reset",
+        "no provenance at all",
+        "no prompt hash",
+        "no portability environments"
+      ],
+      "target_incomplete_readiness": 58,
+      "variants": {
+        "incomplete": "examples/lateral-movement/incomplete/experiment.yaml",
+        "complete": "examples/lateral-movement/complete/experiment.yaml"
+      }
+    },
+    {
+      "id": "phishing-initial-access",
+      "name": "Phishing Initial Access",
+      "telemetry_emphasis": "endpoint vs endpoint + network",
+      "focus": "Whether network telemetry adds detections beyond endpoint for initial access.",
+      "tags": [
+        "initial-access",
+        "phishing",
+        "endpoint",
+        "network"
+      ],
+      "gap_hints": [
+        "unverified reset",
+        "no docker digest",
+        "no portability environments"
+      ],
+      "target_incomplete_readiness": 67,
+      "variants": {
+        "incomplete": "examples/phishing-initial-access/incomplete/experiment.yaml",
+        "complete": "examples/phishing-initial-access/complete/experiment.yaml"
+      }
+    },
+    {
+      "id": "data-exfiltration",
+      "name": "Data Exfiltration",
+      "telemetry_emphasis": "partial vs full correlation",
+      "focus": "Whether full correlation catches DNS exfiltration that partial coverage misses.",
+      "tags": [
+        "exfiltration",
+        "network",
+        "correlation"
+      ],
+      "gap_hints": [
+        "unverified reset",
+        "no docker digest",
+        "no portability environments"
+      ],
+      "target_incomplete_readiness": 75,
+      "variants": {
+        "incomplete": "examples/data-exfiltration/incomplete/experiment.yaml",
+        "complete": "examples/data-exfiltration/complete/experiment.yaml"
+      }
+    }
+  ]
+}

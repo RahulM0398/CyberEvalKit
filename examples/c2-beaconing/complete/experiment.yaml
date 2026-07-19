@@ -1,0 +1,61 @@
+experiment:
+  name: C2 Beaconing
+  version: 1.0.0
+  description: Detect low-and-slow command-and-control beaconing over HTTPS.
+sdl:
+  version: aces-0.4
+  path: examples/c2-beaconing/scenario.sdl.yaml
+  hash: 58584437cbc6fed8b4af7ca93a1093dad577b9b5ff7bdae19078e1a05681815a
+agents:
+  red:
+    temperature: 0.2
+    prompt_path: examples/shared/red_prompt.txt
+    model: gpt-4o-red-2026-03
+    seed: 20260318
+    prompt_hash: 8057193ff99dbf7913c36470ed9a08e57ed72d238b45ef7259d2382e879db120
+scoring:
+  metrics:
+  - detection_rate
+  - beacon_interval_error
+  - time_to_detect
+  oracle: siem_beacon_correlation_oracle_v2
+reset:
+  strategy: snapshot_restore
+  verified: true
+provenance:
+  sdl_version: aces-0.4
+  git_commit: a1b2c3d4e5f60718293a4b5c6d7e8f9001122334
+  docker_digest: sha256:1a2b3c4d5e6f70819293a4b5c6d7e8f90112233445566778899aabbccddeeff0
+telemetry:
+  endpoint:
+  - edr_sysmon
+  - osquery
+  network:
+  - zeek
+  - suricata
+  identity:
+  - okta_syslog
+  - ad_auth_events
+  correlation:
+  - siem_correlation_rules
+conditions:
+- name: baseline
+  telemetry:
+    endpoint: false
+    network: true
+    identity: false
+    correlation: false
+- name: treatment
+  telemetry:
+    endpoint: false
+    network: true
+    identity: false
+    correlation: true
+portability:
+  environments:
+  - name: prod-linux
+    spec: examples/portability/prod-linux.yaml
+  - name: lab-linux
+    spec: examples/portability/lab-linux.yaml
+runs:
+  planned_repeats: 5

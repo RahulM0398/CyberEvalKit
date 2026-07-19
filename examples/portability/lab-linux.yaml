@@ -1,0 +1,12 @@
+name: lab-linux
+os: Ubuntu 22.04.4 LTS
+kernel: 6.5.0-41-generic
+container_image: ghcr.io/cyberevalkit/range:1.4.0
+container_digest: sha256:99887766554433221100ffeeddccbbaa0011223344556677889900aabbccddee
+sensor_versions:
+  zeek: 6.0.3
+  suricata: 7.0.2
+  sysmon: '15.14'
+rule_packs:
+- sigma-core-2024.02
+- corelight-cloud-1.2
