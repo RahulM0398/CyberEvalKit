@@ -26,6 +26,26 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
+def data_root() -> Path | None:
+    """Return an extra writable root (e.g. ``/tmp`` on read-only deploys).
+
+    Set via ``CYBEREVALKIT_DATA_DIR``. On a normal local install this is unset and
+    confinement stays limited to :func:`repo_root`; on serverless platforms whose
+    project filesystem is read-only, the server points it at a writable directory
+    so runs/reports/builds and uploaded specs still resolve safely.
+    """
+    value = os.environ.get("CYBEREVALKIT_DATA_DIR")
+    return Path(value).resolve() if value else None
+
+
+def _allowed_roots() -> list[Path]:
+    roots = [repo_root()]
+    extra = data_root()
+    if extra is not None and extra not in roots:
+        roots.append(extra)
+    return roots
+
+
 def _candidate_roots(base_dir: Path | None) -> list[Path]:
     roots: list[Path] = []
     if base_dir is not None:
@@ -76,13 +96,23 @@ def safe_resolve(reference: str, base_dir: str | os.PathLike[str] | None = None)
     return resolved
 
 
-def _assert_within(path: Path, root: Path) -> None:
+def _within(path: Path, root: Path) -> bool:
     try:
         path.relative_to(root)
-    except ValueError as exc:
+        return True
+    except ValueError:
+        return False
+
+
+def _assert_within(path: Path, root: Path | None = None) -> None:
+    roots = _allowed_roots()
+    if root is not None and root not in roots:
+        roots.append(root)
+    if not any(_within(path, r) for r in roots):
         raise ArtifactSecurityError(
-            f"Artifact path '{path}' escapes repository root '{root}'"
-        ) from exc
+            f"Artifact path '{path}' escapes allowed roots "
+            f"{[str(r) for r in roots]}"
+        )
 
 
 def load_structured(path: str | os.PathLike[str]) -> dict[str, Any]:

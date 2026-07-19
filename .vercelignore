@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+scratch/
+demo_output/
+builds/
+tests/
+docs/
+CyberEvalKit-PRD.md
+CyberEvalKit-Solution-Document.md

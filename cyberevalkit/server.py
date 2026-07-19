@@ -9,6 +9,8 @@ runner-agnostic (NFR-6).
 
 from __future__ import annotations
 
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -25,9 +27,30 @@ from .orchestrator import evaluate, readiness_gate, run_pipeline
 
 REPO = repo_root()
 WEB_DIR = REPO / "web"
-SCRATCH_DIR = REPO / "scratch"
-OUTPUT_DIR = REPO / "demo_output"
-BUILDS_DIR = REPO / "builds"
+
+
+def _resolve_data_root() -> Path:
+    """Pick a writable base for scratch/runs/reports/builds.
+
+    Locally this is the repo root (unchanged behaviour). On a read-only deploy
+    (Vercel and similar serverless platforms) the project directory cannot be
+    written to, so fall back to a writable temp directory. Explicit override wins.
+    """
+    override = os.environ.get("CYBEREVALKIT_DATA_DIR")
+    if override:
+        return Path(override).resolve()
+    if os.environ.get("VERCEL") or os.environ.get("CYBEREVALKIT_READONLY"):
+        return Path(tempfile.gettempdir()) / "cyberevalkit"
+    return REPO
+
+
+DATA_ROOT = _resolve_data_root()
+# Make the writable root an allowed confinement root for the loader so uploaded
+# specs (written under DATA_ROOT) still resolve safely on read-only deploys.
+os.environ.setdefault("CYBEREVALKIT_DATA_DIR", str(DATA_ROOT))
+SCRATCH_DIR = DATA_ROOT / "scratch"
+OUTPUT_DIR = DATA_ROOT / "demo_output"
+BUILDS_DIR = DATA_ROOT / "builds"
 
 
 class AppState:
